@@ -1,17 +1,11 @@
 /*
-==============================================================================
-Project:
-Bank Loan Risk Analytics
-
-File:
-01_database_&_schema.sql
-
-Description:
-SQL queries used for creating and the schema (bronze, silver and gold layers)
+=========================================================================================
+Purpose of this code is to create the database and schemas in DBMS - for a
+Data warehouse with Medallion Architecture for this porject (Bank Loan Risk Analytics)
 
 Author:
 Rahuldev Veludandi
-===============================================================================
+=========================================================================================
 */
 
 --=============================================
