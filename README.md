@@ -2,19 +2,17 @@
 
 ## 1. Project Overview
 
-A clear, practical **Credit Risk & Business Intelligence** report built on historical banking records from the **Berka / PKDD'99 Czech Bank dataset (1993–1998, 682 loans)**.
+A practical, easy-to-understand **Credit Risk & Business Intelligence** project built using historical banking data from the **Berka / PKDD'99 Czech Bank dataset (1993–1998, 682 loans)**.
 
-Instead of relying on an opaque "black-box" credit score that is hard to defend to bank leadership, this project uses **plain, policy-driven traffic-light buckets** (`1 - High Risk`, `2 - Moderate Risk`, `3 - Low Risk`) based on how an applicant managed their account *before* the loan was issued.
+Instead of using complicated "black-box" AI models that are hard to explain to bank managers, this project builds a **simple, transparent traffic-light system** (High, Moderate, and Low Risk) that checks how a customer managed their bank account *before* they ever got a loan.
 
 ## 2. What Business Problem Does This Solve?
 
-When someone applies for a loan, a lender needs a fast, consistent way to judge repayment strain before committing capital.
+When a customer applies for a loan, a bank wants to answer one question: **"Will this person be able to pay us back comfortably?"**
 
-By checking only **pre-loan account behavior** (`Transaction Date < Loan Date`)—so future outcomes never leak into the triage rules—credit teams can separate straightforward approvals from applications that need extra documents, adjusted terms, or human review.
+By looking strictly at **past account behavior before the loan date** (`Transaction Date < Loan Date`)—so we don't cheat by peeking at the future—this project helps loan officers quickly spot which applications need a careful human review and which ones can move forward smoothly.
 
 ## 3. Project Workflow
-
-Here is how the data moves from raw files to the final executive view:
 
 ![Project Workflow](05_images/workflow.png)
 
@@ -39,14 +37,13 @@ Before locking the triage rules, pre-loan indicators were checked for how strong
 
 ### Step 2: Core Takeaways
 
-* **Past cash trouble is the loudest signal:** Overdrafts and penalty interest before origination strongly track with later trouble.
+* **Past cash trouble is the strongest red flag:** Overdrafts and penalty interest before origination strongly track with later trouble.
 * **Payment pressure beats raw loan size:** Comparing the monthly installment to typical inflows and balances travels better across loan sizes than raw CZK amounts alone.
-* **Bumpy deposits compound risk:** Unsteady inflows make fixed monthly payments harder to absorb—especially when paired with tight ratios.
-* **Policy cutoffs replaced cohort medians:** Earlier portfolio-median benchmarks (`0.09` balance, `0.17` inflow) and the `CV >= 0.75` cutoff were retired in favor of retail-style rules (`0.30` / `0.40` inflow, `0.25` / `0.50` balance, and `0.50` / `0.60` volatility), fixing the earlier Running Moderate-vs-Low inversion and clearing `n >= 50` in every bucket.
+* **Bumpy deposits compound risk:** Borrowers whose monthly deposits jump up and down unpredictably are more likely to struggle with fixed monthly payments.
 
 ## 5. How the 3-Tier Risk System Works
 
-Every loan in `gold.fact_loan_triage` receives a **risk tier**, a **main reason tag** (`PRIOR DISTRESS` → `SEVERE PAYMENT BURDEN` → `VOLATILITY STRAIN` → `RATIO WATCHLIST` → `VOLATILITY WATCH` → `CLEAN BASELINE`), and a separate **data-check flag** (`< 6M` history or `> 1.0` ratio):
+Every loan in `gold.fact_loan_triage` receives a **risk tier**, a **main reason tag** (Hierarchy: `PRIOR DISTRESS` → `SEVERE PAYMENT BURDEN` → `VOLATILITY STRAIN` → `RATIO WATCHLIST` → `VOLATILITY WATCH` → `CLEAN BASELINE`), and a separate **data-check flag** (`< 6M` history or `> 1.0` ratio):
 
 | Risk Tier | Plain-English Rule | Completed (`n = 234`) | Running (`n = 448`) |
 | :--- | :--- | :--- | :--- |
@@ -60,15 +57,15 @@ Every loan in `gold.fact_loan_triage` receives a **risk tier**, a **main reason 
 
 Two pages support executive summaries and analyst queues:
 
-1. **Executive Overview:** Shows portfolio totals, trends over time, regional distribution, and the lifecycle risk matrix.
+1. **Executive Overview:** Shows portfolio totals, trends over time, regional distribution, and the loan risk overview.
 
-![Executive Overview](06_dashboard/executive_overview.png)
+![Executive Overview](06_bi_dashboard/executive_overview.png)
 * *Note on `Loan Growth`:* Displays `--` when `Year = All` because year-over-year growth only applies to a single selected year.
 
-2. **Loan Risk Analytics:** Highlights pre-loan strain drivers, a **Repayment Strain Quadrant** scatter plot, median comparisons by outcome, and a borrower-level review table.
+2. **Loan Risk Analytics:** Digs into *why* loans are risky, featuring a **Repayment Strain Quadrant** scatter plot, median risk driver comparisons by outcome, and a borrower-level underwriting table.
 
-![Loan Risk Analytics](06_dashboard/loan_risk_analytics.png)
-* *(Full DAX measure documentation is available in `dax.md` inside the `06_dashboard` folder.)*
+![Loan Risk Analytics](06_bi_dashboard/loan_risk_analytics.png)
+* *(Full DAX measure documentation is available in `dax.md` inside the `06_bi_dashboard` folder.)*
 
 ## 7. Practical Recommendations
 
@@ -81,10 +78,11 @@ Two pages support executive summaries and analyst queues:
 
 ## 8. Important Limitations
 
-* **Historical data:** The Berka dataset reflects 1990s Czech banking (`1993–1998`), so these cutoffs are starting benchmarks—not permanent universal rules.
-* **Incomplete financial picture:** Account inflows are not verified after-tax pay minus outside bills, and external credit-bureau scores or collateral values are not in the dataset.
-* **Small-sample check:** All six lifecycle-by-tier buckets now have at least **56 loans**, removing the earlier `n < 50` warnings, though a small number of adverse loans still slip into Low Risk (`3` Completed, `4` Running).
-* **Decision-support only:** This triage layer helps human reviewers prioritize—it is not an automatic rejection engine.
+* **Historical data:** 1990s Czech records may not match today's economy or lending rules.
+* **Missing details:** No credit-bureau scores, collateral, jobs, loan purposes, rates, balances paid off, bank profits, or contact info.
+* **Decision-support only:** This triage layer helps human reviewers prioritize actions. It is not an automatic rejection engine.
+* **Correlation, not Causation:** Correlations exist between risk factors and outcomes (adverse / non-adverse), that doesn't mean they are the causes for sure.
+* **Some defaults may slip through:** Low Risk does not mean zero risk (3 Completed and 4 Running adverse loans still appear there).
 
 ## 9. Dataset & Attribution
 
@@ -93,7 +91,7 @@ Two pages support executive summaries and analyst queues:
 
 ## 10. Tools & Author
 
-* **Tools Used:** PostgreSQL • SQL • Statistics • Power BI (DAX / Star Schema / Power Query) • Excel
+* **Tools Used:** PostgreSQL • SQL • Statistics • Power BI (DAX / Star Schema / Power Query) • Excel • Power Point • AI Tools (ChatGPT, Claude, Gemini)
 * **Author:** Rahuldev Veludandi (Data Analyst)
 * **GitHub:** [github.com/veludandi-rahuldev](https://github.com/veludandi-rahuldev)
 * **LinkedIn:** [linkedin.com/in/rahuldev-v](https://linkedin.com/in/rahuldev-v)
