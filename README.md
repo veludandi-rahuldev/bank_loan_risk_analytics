@@ -93,7 +93,7 @@ Two pages support executive summaries and analyst queues:
 
 ## 10. Tools & Author
 
-* **Tools Used:** PostgreSQL • SQL • Statistics • Power BI (DAX / Star Schema / Power Query) • Excel • Power Point • AI Tools (ChatGPT, Claude, Gemini)
+* **Tools & Techniques Used:** PostgreSQL • SQL • Statistics • Power BI (DAX / Star Schema / Power Query) • Excel • Power Point • AI Tools (ChatGPT, Claude, Gemini)
 * **Author:** Rahuldev Veludandi (Data Analyst)
 * **GitHub:** [github.com/veludandi-rahuldev](https://github.com/veludandi-rahuldev)
 * **LinkedIn:** [linkedin.com/in/rahuldev-v](https://linkedin.com/in/rahuldev-v)
